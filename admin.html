@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Mohamed Yusri</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="images/logo-gold.png" alt="Logo">
+            </div>
+            <h2>لوحة التحكم</h2>
+            <p>ادخل كلمة المرور للوصول</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                    <button type="button" class="toggle-pass" onclick="togglePassword()">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    دخول
+                </button>
+                <div class="login-error" id="loginError" style="display:none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    كلمة المرور غير صحيحة
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo-gold.png" alt="Logo" class="sidebar-logo">
+                <h3>لوحة التحكم</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="stats">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>الاحصائيات</span>
+                </a>
+                <a href="#" class="nav-item" data-section="contact">
+                    <i class="fas fa-address-book"></i>
+                    <span>بيانات التواصل</span>
+                </a>
+                <a href="#" class="nav-item" data-section="social">
+                    <i class="fas fa-share-alt"></i>
+                    <span>السوشيال ميديا</span>
+                </a>
+                <a href="#" class="nav-item" data-section="images">
+                    <i class="fas fa-images"></i>
+                    <span>ادارة الصور</span>
+                </a>
+                <a href="#" class="nav-item" data-section="portfolio">
+                    <i class="fas fa-briefcase"></i>
+                    <span>معرض الاعمال</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-back" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>عرض الموقع</span>
+                </a>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 id="pageTitle">الاحصائيات</h2>
+                <div class="topbar-actions">
+                    <span class="status-badge" id="statusBadge">
+                        <i class="fas fa-circle"></i>
+                        متصل
+                    </span>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+
+                <!-- Stats Section -->
+                <section class="content-section active" id="section-stats">
+                    <div class="section-title-row">
+                        <h3><i class="fas fa-chart-bar"></i> الاحصائيات والارقام</h3>
+                        <p>غير الارقام اللي بتظهر في الموقع</p>
+                    </div>
+                    <div class="cards-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon projects">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="stat-info">
+                                <label>عدد المشاريع المكتملة</label>
+                                <div class="stat-input-group">
+                                    <button class="stat-btn minus" onclick="adjustStat('projects_count', -1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" id="projects_count" min="0" value="0">
+                                    <button class="stat-btn plus" onclick="adjustStat('projects_count', 1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon clients">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <div class="stat-info">
+                                <label>عدد العملاء السعداء</label>
+                                <div class="stat-input-group">
+                                    <button class="stat-btn minus" onclick="adjustStat('clients_count', -1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" id="clients_count" min="0" value="0">
+                                    <button class="stat-btn plus" onclick="adjustStat('clients_count', 1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon experience">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <label>سنوات الخبرة</label>
+                                <div class="stat-input-group">
+                                    <button class="stat-btn minus" onclick="adjustStat('experience_years', -1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" id="experience_years" min="0" value="0">
+                                    <button class="stat-btn plus" onclick="adjustStat('experience_years', 1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-save" onclick="saveSettings()">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </section>
+
+                <!-- Contact Section -->
+                <section class="content-section" id="section-contact">
+                    <div class="section-title-row">
+                        <h3><i class="fas fa-address-book"></i> بيانات التواصل</h3>
+                        <p>غير رقم الهاتف والبريد الالكتروني</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-card">
+                            <div class="form-card-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="form-card-body">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" placeholder="+201027169821" dir="ltr">
+                                <small>اكتب الرقم بالكامل مع كود الدولة</small>
+                            </div>
+                        </div>
+                        <div class="form-card">
+                            <div class="form-card-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="form-card-body">
+                                <label for="email">البريد الالكتروني</label>
+                                <input type="email" id="email" placeholder="mohamed.yusri.design@gmail.com" dir="ltr">
+                                <small>البريد اللي هيظهر في الموقع</small>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-save" onclick="saveSettings()">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </section>
+
+                <!-- Social Media Section -->
+                <section class="content-section" id="section-social">
+                    <div class="section-title-row">
+                        <h3><i class="fas fa-share-alt"></i> روابط السوشيال ميديا</h3>
+                        <p>حط لينكات حساباتك</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-card social-whatsapp">
+                            <div class="form-card-icon whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="form-card-body">
+                                <label for="whatsapp_link">رابط الواتساب</label>
+                                <input type="url" id="whatsapp_link" placeholder="https://wa.me/201027169821" dir="ltr">
+                                <small>مثال: https://wa.me/201027169821</small>
+                            </div>
+                        </div>
+                        <div class="form-card social-facebook">
+                            <div class="form-card-icon facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div class="form-card-body">
+                                <label for="facebook_link">رابط الفيسبوك</label>
+                                <input type="url" id="facebook_link" placeholder="https://www.facebook.com/..." dir="ltr">
+                                <small>لينك صفحتك على الفيسبوك</small>
+                            </div>
+                        </div>
+                        <div class="form-card social-instagram">
+                            <div class="form-card-icon instagram">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="form-card-body">
+                                <label for="instagram_link">رابط الانستقرام</label>
+                                <input type="url" id="instagram_link" placeholder="https://www.instagram.com/..." dir="ltr">
+                                <small>لينك حسابك على الانستقرام</small>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-save" onclick="saveSettings()">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </section>
+
+                <!-- Images Section -->
+                <section class="content-section" id="section-images">
+                    <div class="section-title-row">
+                        <h3><i class="fas fa-images"></i> ادارة صور الموقع</h3>
+                        <p>غير الصور اللي بتظهر في اماكن مختلفة في الموقع</p>
+                    </div>
+                    <div class="images-grid">
+                        <div class="image-slot-card" data-slot="logo">
+                            <div class="image-slot-header">
+                                <i class="fas fa-copyright"></i>
+                                <h4>الشعار (Logo)</h4>
+                            </div>
+                            <div class="image-slot-preview" id="preview-logo">
+                                <img src="images/logo-gold.png" alt="Logo">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <div class="image-slot-actions">
+                                <label class="btn-upload">
+                                    <i class="fas fa-upload"></i>
+                                    رفع صورة
+                                    <input type="file" accept="image/*" onchange="uploadSiteImage(this, 'logo')" hidden>
+                                </label>
+                                <button class="btn-remove" onclick="removeSiteImage('logo')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <small>الشعار اللي بيظهر في النافبار والفوتر</small>
+                        </div>
+
+                        <div class="image-slot-card" data-slot="profile-front">
+                            <div class="image-slot-header">
+                                <i class="fas fa-user"></i>
+                                <h4>صورة البروفايل (الامامية)</h4>
+                            </div>
+                            <div class="image-slot-preview" id="preview-profile-front">
+                                <img src="images/about-photo.jpg" alt="Profile Front">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <div class="image-slot-actions">
+                                <label class="btn-upload">
+                                    <i class="fas fa-upload"></i>
+                                    رفع صورة
+                                    <input type="file" accept="image/*" onchange="uploadSiteImage(this, 'profile-front')" hidden>
+                                </label>
+                                <button class="btn-remove" onclick="removeSiteImage('profile-front')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <small>الصورة الامامية في الهيرو سكشن</small>
+                        </div>
+
+                        <div class="image-slot-card" data-slot="profile-back">
+                            <div class="image-slot-header">
+                                <i class="fas fa-id-card"></i>
+                                <h4>صورة البروفايل (الخلفية)</h4>
+                            </div>
+                            <div class="image-slot-preview" id="preview-profile-back">
+                                <img src="images/back-profile.jpg" alt="Profile Back">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <div class="image-slot-actions">
+                                <label class="btn-upload">
+                                    <i class="fas fa-upload"></i>
+                                    رفع صورة
+                                    <input type="file" accept="image/*" onchange="uploadSiteImage(this, 'profile-back')" hidden>
+                                </label>
+                                <button class="btn-remove" onclick="removeSiteImage('profile-back')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <small>الصورة الخلفية للكارت في الهيرو</small>
+                        </div>
+
+                        <div class="image-slot-card" data-slot="about-photo">
+                            <div class="image-slot-header">
+                                <i class="fas fa-info-circle"></i>
+                                <h4>صورة قسم "عني"</h4>
+                            </div>
+                            <div class="image-slot-preview" id="preview-about-photo">
+                                <img src="images/new-about.jpg" alt="About Photo">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <div class="image-slot-actions">
+                                <label class="btn-upload">
+                                    <i class="fas fa-upload"></i>
+                                    رفع صورة
+                                    <input type="file" accept="image/*" onchange="uploadSiteImage(this, 'about-photo')" hidden>
+                                </label>
+                                <button class="btn-remove" onclick="removeSiteImage('about-photo')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <small>الصورة اللي في قسم "من أنا"</small>
+                        </div>
+
+                        <div class="image-slot-card" data-slot="favicon">
+                            <div class="image-slot-header">
+                                <i class="fas fa-globe"></i>
+                                <h4>ايقونة المتصفح (Favicon)</h4>
+                            </div>
+                            <div class="image-slot-preview small" id="preview-favicon">
+                                <img src="images/favicon.png" alt="Favicon">
+                                <div class="image-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <div class="image-slot-actions">
+                                <label class="btn-upload">
+                                    <i class="fas fa-upload"></i>
+                                    رفع صورة
+                                    <input type="file" accept="image/*" onchange="uploadSiteImage(this, 'favicon')" hidden>
+                                </label>
+                                <button class="btn-remove" onclick="removeSiteImage('favicon')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <small>ايقونة التاب في المتصفح</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Portfolio Section -->
+                <section class="content-section" id="section-portfolio">
+                    <div class="section-title-row">
+                        <h3><i class="fas fa-briefcase"></i> معرض الاعمال</h3>
+                        <p>ارفع صور اعمالك وحدد الفئة بتاعتها</p>
+                    </div>
+                    
+                    <div class="portfolio-upload-area">
+                        <div class="upload-box" id="uploadBox">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>اسحب الصور هنا او اضغط للرفع</h4>
+                            <p>PNG, JPG, WEBP - حد اقصى 10MB</p>
+                            <label class="btn-upload-main">
+                                <i class="fas fa-plus"></i>
+                                اختر صور
+                                <input type="file" accept="image/*" multiple onchange="uploadPortfolioImages(this)" hidden>
+                            </label>
+                        </div>
+                        <div class="upload-category">
+                            <label>الفئة:</label>
+                            <select id="portfolioCategory">
+                                <option value="logos">شعارات</option>
+                                <option value="posters">بوسترات</option>
+                                <option value="covers">اغلفة مذكرات</option>
+                                <option value="certificates">شهادات تقدير</option>
+                                <option value="wedding">دعوات افراح</option>
+                                <option value="brand">هوية بصرية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Filter -->
+                    <div class="portfolio-filter-bar">
+                        <button class="filter-chip active" data-filter="all" onclick="filterPortfolio('all')">
+                            <i class="fas fa-th"></i> الكل
+                        </button>
+                        <button class="filter-chip" data-filter="logos" onclick="filterPortfolio('logos')">
+                            <i class="fas fa-copyright"></i> شعارات
+                        </button>
+                        <button class="filter-chip" data-filter="posters" onclick="filterPortfolio('posters')">
+                            <i class="fas fa-image"></i> بوسترات
+                        </button>
+                        <button class="filter-chip" data-filter="covers" onclick="filterPortfolio('covers')">
+                            <i class="fas fa-book"></i> اغلفة
+                        </button>
+                        <button class="filter-chip" data-filter="certificates" onclick="filterPortfolio('certificates')">
+                            <i class="fas fa-award"></i> شهادات
+                        </button>
+                        <button class="filter-chip" data-filter="wedding" onclick="filterPortfolio('wedding')">
+                            <i class="fas fa-heart"></i> افراح
+                        </button>
+                        <button class="filter-chip" data-filter="brand" onclick="filterPortfolio('brand')">
+                            <i class="fas fa-palette"></i> هوية
+                        </button>
+                    </div>
+
+                    <!-- Portfolio Grid -->
+                    <div class="portfolio-manage-grid" id="portfolioGrid">
+                        <div class="portfolio-empty-state" id="portfolioEmpty">
+                            <i class="fas fa-images"></i>
+                            <p>مفيش صور لسه.. ارفع اول صورة!</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p id="loadingText">جاري التحميل...</p>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
